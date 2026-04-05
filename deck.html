@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEBURAS — Global Venture & Capital Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #080e1c;
+  --deep:  #0d1628;
+  --panel: #111c30;
+  --border:#1e2e4a;
+  --gold:  #c8a96e;
+  --gold2: #e2c990;
+  --ice:   #7ba7d4;
+  --text:  #d4dce8;
+  --muted: #6a7f99;
+  --white: #f0f4fa;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{
+  scroll-snap-type:y mandatory;
+  overflow-y:scroll;
+  height:100%;
+}
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  min-height:100%;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;
+  border-bottom:1px solid transparent;
+  transition:background 0.4s,border-color 0.4s;
+}
+nav.scrolled{background:rgba(8,14,28,0.95);border-color:var(--border);backdrop-filter:blur(14px);}
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  z-index:200;transition:width 0.1s linear;
+  box-shadow:0 0 8px rgba(200,169,110,0.5);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;letter-spacing:0.18em;
+  color:var(--white);text-transform:uppercase;text-decoration:none;
+}
+.nav-link{
+  font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-link:hover{color:var(--gold);}
+
+/* COVER */
+.cover{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 3rem;overflow:hidden;
+  scroll-snap-align:start;
+}
+.cover-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 40%,rgba(40,80,160,0.15) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 70%,rgba(200,169,110,0.08) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 40% at 50% 10%,rgba(123,167,212,0.06) 0%,transparent 60%),
+    linear-gradient(160deg,#080e1c 0%,#0a1222 60%,#0d1628 100%);
+}
+.cover-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(30,46,74,0.3) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,46,74,0.3) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black,transparent);
+}
+/* Animated orb */
+.cover-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,169,110,0.04) 0%,transparent 70%);
+  right:-100px;top:50%;transform:translateY(-50%);
+  animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:translateY(-50%) scale(1);opacity:0.6;}
+  50%{transform:translateY(-50%) scale(1.1);opacity:1;}
+}
+.cover-content{position:relative;z-index:2;max-width:900px;}
+.cover-eyebrow{
+  font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.22em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1.8rem;
+  opacity:0;animation:fadeUp 0.8s 0.2s ease forwards;
+}
+.cover-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,7vw,6.2rem);font-weight:300;line-height:1.02;
+  color:var(--white);letter-spacing:-0.01em;margin-bottom:0.4rem;
+  opacity:0;animation:fadeUp 0.9s 0.35s ease forwards;
+}
+.cover-title em{font-style:italic;color:var(--gold);}
+.cover-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.4vw,1.7rem);font-weight:300;font-style:italic;
+  color:var(--ice);margin-bottom:2.6rem;
+  opacity:0;animation:fadeUp 0.9s 0.5s ease forwards;
+}
+.cover-body{
+  max-width:580px;font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:3rem;
+  opacity:0;animation:fadeUp 0.9s 0.65s ease forwards;
+}
+
+/* STATS BAR */
+.stats-bar{
+  position:absolute;bottom:3rem;left:3rem;right:3rem;
+  display:flex;gap:0;border:1px solid var(--border);z-index:2;
+  opacity:0;animation:fadeUp 1s 1s ease forwards;
+}
+.stat-item{
+  flex:1;padding:1.4rem 1.8rem;border-right:1px solid var(--border);
+  background:rgba(13,22,40,0.65);backdrop-filter:blur(10px);
+  transition:background 0.3s;
+}
+.stat-item:hover{background:rgba(13,22,40,0.9);}
+.stat-item:last-child{border-right:none;}
+.stat-val{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;
+  color:var(--white);line-height:1;margin-bottom:0.3rem;
+}
+.stat-label{
+  font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;
+  color:var(--muted);text-transform:uppercase;
+}
+
+/* SECTION BASE */
+section{position:relative;z-index:1;padding:7rem 3rem;scroll-snap-align:start;}
+.s-eyebrow{
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1rem;
+}
+.s-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.4rem);
+  font-weight:300;color:var(--white);line-height:1.15;margin-bottom:1.5rem;
+}
+.s-title em{font-style:italic;color:var(--gold);}
+.s-lead{font-size:1rem;color:var(--muted);max-width:640px;line-height:1.85;margin-bottom:3.5rem;}
+.gold-rule{width:4rem;height:1px;background:var(--gold);margin:1.5rem 0 2.5rem;}
+
+/* 2-COL GRID */
+.two-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--border);
+}
+.two-item{
+  padding:2.8rem 2.6rem;border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);transition:background 0.3s;
+}
+.two-item:hover{background:var(--panel);}
+.two-item:nth-child(even){border-right:none;}
+.two-item:nth-last-child(-n+2){border-bottom:none;}
+.two-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
+  color:var(--white);margin-bottom:0.7rem;
+}
+.two-body{font-size:0.88rem;color:var(--muted);line-height:1.8;}
+
+/* VERTICALS */
+.vert-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.vert-card{
+  background:var(--deep);padding:2.6rem 2.2rem;
+  position:relative;overflow:hidden;transition:background 0.3s;
+}
+.vert-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.vert-card:hover{background:var(--panel);}
+.vert-card:hover::before{opacity:1;}
+.v-num{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.16em;
+  color:var(--gold);margin-bottom:1.2rem;display:block;
+}
+.v-name{
+  font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:400;
+  color:var(--white);margin-bottom:0.8rem;line-height:1.2;
+}
+.v-desc{font-size:0.87rem;color:var(--muted);line-height:1.75;}
+.v-list{list-style:none;margin-top:1.2rem;}
+.v-list li{
+  font-size:0.82rem;color:var(--muted);padding:0.3rem 0 0.3rem 1rem;
+  border-top:1px solid var(--border);position:relative;
+}
+.v-list li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:0.7rem;}
+
+/* WHAT WE BRING */
+.bring-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.bring-card{
+  border:1px solid var(--border);padding:2.4rem 2rem;
+  background:var(--panel);transition:border-color 0.3s,background 0.3s;position:relative;
+  overflow:hidden;
+}
+.bring-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.bring-card:hover{border-color:var(--gold);background:rgba(17,28,48,0.9);}
+.bring-card:hover::after{opacity:1;}
+.bring-tag{
+  font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:1.4rem;text-transform:uppercase;
+}
+.bring-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;
+  color:var(--white);margin-bottom:0.8rem;
+}
+.bring-body{font-size:0.87rem;color:var(--muted);line-height:1.8;}
+
+/* MODELS */
+.models-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.model-card{
+  border:1px solid var(--border);padding:2.4rem 2rem;
+  background:var(--deep);transition:border-color 0.3s;
+}
+.model-card:hover{border-color:var(--gold);}
+.model-tag{
+  font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;
+  color:var(--gold);margin-bottom:1.4rem;text-transform:uppercase;
+}
+.model-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;
+  color:var(--white);margin-bottom:0.8rem;
+}
+.model-body{font-size:0.87rem;color:var(--muted);line-height:1.8;}
+
+/* DEAL CRITERIA — horizontal accent cards */
+.criteria-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;
+}
+.criteria-card{
+  border:1px solid var(--border);padding:2.4rem 2rem;
+  background:var(--panel);position:relative;overflow:hidden;
+  transition:border-color 0.3s;
+}
+.criteria-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold);opacity:0.5;transition:opacity 0.3s;
+}
+.criteria-card:hover{border-color:var(--gold);}
+.criteria-card:hover::before{opacity:1;}
+.criteria-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
+  color:var(--white);margin-bottom:0.7rem;
+}
+.criteria-body{font-size:0.88rem;color:var(--muted);line-height:1.8;}
+
+/* CONNECT */
+.connect-section{
+  background:var(--panel);text-align:center;
+  padding:8rem 3rem;position:relative;overflow:hidden;
+}
+.connect-section::before{
+  content:'';position:absolute;
+  width:800px;height:800px;border-radius:50%;
+  border:1px solid rgba(200,169,110,0.06);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.connect-section::after{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  border:1px solid rgba(200,169,110,0.08);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.connect-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5vw,4.2rem);font-weight:300;
+  color:var(--white);line-height:1.1;margin-bottom:1.4rem;
+  position:relative;z-index:1;
+}
+.connect-title em{font-style:italic;color:var(--gold);}
+.connect-sub{
+  font-size:1rem;color:var(--muted);max-width:540px;
+  margin:0 auto 2.8rem;line-height:1.85;
+  position:relative;z-index:1;
+}
+.cta-row{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:2.8rem;position:relative;z-index:1;
+}
+.btn-primary{
+  display:inline-block;padding:0.9rem 2.6rem;
+  background:var(--gold);color:var(--navy);
+  font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:400;
+  letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-secondary{
+  display:inline-block;padding:0.9rem 2.6rem;
+  background:transparent;color:var(--gold);
+  border:1px solid rgba(200,169,110,0.5);
+  font-family:'DM Mono',monospace;font-size:0.72rem;font-weight:400;
+  letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;
+  transition:border-color 0.2s,background 0.2s,transform 0.15s;
+}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(200,169,110,0.07);transform:translateY(-2px);}
+.connect-detail{
+  font-size:0.83rem;color:var(--muted);
+  position:relative;z-index:1;
+}
+.connect-detail a{color:var(--ice);text-decoration:none;transition:color 0.2s;}
+.connect-detail a:hover{color:var(--gold);}
+
+/* FOOTER */
+footer{
+  background:var(--navy);border-top:1px solid var(--border);
+  padding:2.4rem 3rem;display:flex;justify-content:space-between;
+  align-items:center;position:relative;z-index:1;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  font-weight:600;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;
+}
+.footer-copy{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--muted);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:none;}
+}
+
+/* FLOATING BUTTONS */
+.floating-btns{
+  position:fixed;bottom:2rem;right:2rem;
+  display:flex;flex-direction:column;gap:0.75rem;
+  z-index:200;
+  opacity:0;transform:translateX(20px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+}
+.floating-btns.visible{opacity:1;transform:none;}
+.float-btn{
+  display:flex;align-items:center;gap:0;
+  padding:0.75rem;
+  border:1px solid var(--border);
+  background:rgba(8,14,28,0.92);
+  backdrop-filter:blur(14px);
+  color:var(--muted);text-decoration:none;
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;
+  text-transform:uppercase;white-space:nowrap;
+  transition:border-color 0.25s,color 0.25s,transform 0.25s,background 0.25s,padding 0.25s,gap 0.25s;
+  overflow:hidden;
+}
+.float-btn:hover{
+  gap:0.7rem;
+  padding:0.75rem 1.2rem 0.75rem 0.9rem;
+  color:var(--white);
+  background:rgba(13,22,40,0.98);
+  transform:translateX(-4px);
+}
+.float-label{
+  max-width:0;overflow:hidden;
+  transition:max-width 0.25s ease,opacity 0.2s ease;
+  opacity:0;
+}
+.float-btn:hover .float-label{max-width:160px;opacity:1;}
+.float-calendly{border-left:2px solid var(--gold);}
+.float-calendly:hover{border-color:var(--gold);color:var(--gold);}
+.float-whatsapp{border-left:2px solid #25d366;}
+.float-whatsapp:hover{border-color:#25d366;color:#25d366;}
+.float-linkedin{border-left:2px solid var(--ice);}
+.float-linkedin:hover{border-color:var(--ice);color:var(--ice);}
+
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem;}
+  section{padding:5rem 1.5rem;}
+  .cover{padding:0 1.5rem;}
+  .stats-bar{position:static;margin-top:3rem;flex-direction:column;}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border);}
+  .two-grid,.vert-grid,.bring-grid,.models-grid,.criteria-grid{grid-template-columns:1fr;}
+  .two-item{border-right:none;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+  .floating-btns{bottom:1.2rem;right:1rem;}
+  .float-label{display:none;}
+  .float-btn:hover{gap:0;padding:0.75rem;transform:none;}
+}
+
+.gold-divider{
+  position:relative;height:1px;
+  background:linear-gradient(90deg,transparent 0%,var(--border) 15%,var(--gold) 50%,var(--border) 85%,transparent 100%);
+  margin:0;overflow:visible;
+}
+.gold-divider::after{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:30px;
+  background:radial-gradient(ellipse,rgba(200,169,110,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">Beburas</a>
+</nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-orb"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">Partnership Overview · Confidential</div>
+    <h1 class="cover-title">BEBURAS<br><em>Global Venture</em><br>&amp; Capital Platform</h1>
+    <p class="cover-sub">Six Verticals. Four Continents. Zero Retainers.</p>
+    <p class="cover-body">We originate, structure, and execute across ventures, real assets, capital, engineering, tenders, and advisory. From seed-stage incubation to institutional deal architecture — one platform, fully aligned economics.</p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val">300+</div>
+      <div class="stat-label">Engineers On Demand</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">$1B+</div>
+      <div class="stat-label">Active Pipeline</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">$50K</div>
+      <div class="stat-label">Minimum Ticket</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">9,200+</div>
+      <div class="stat-label">Network Connections</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">EU · US · GCC · Africa</div>
+      <div class="stat-label">Active Markets</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">$0</div>
+      <div class="stat-label">Retainer. Ever.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section>
+  <div class="s-eyebrow">About</div>
+  <h2 class="s-title">What <em>BEBURAS</em> Is</h2>
+  <div class="gold-rule"></div>
+  <div class="two-grid reveal">
+    <div class="two-item">
+      <div class="two-title">The Platform</div>
+      <p class="two-body">BEBURAS is a global venture and capital platform — not an agency, not a fund. We operate as a full-stack deal architecture and execution engine across six verticals. We originate deals, connect capital, deliver projects, and build companies. If value can be created, we find a way in.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">The Founder</div>
+      <p class="two-body">Aleksander Buras — venture builder and deal architect active across EU, US, GCC, and emerging markets. Global Business Development Partner at Roots Funding. Over 9,200 direct connections in tech, capital, and real assets. Operating at the intersection of deal flow, capital introduction, and execution.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">Capital Infrastructure</div>
+      <p class="two-body">BEBURAS operates in partnership with Roots Funding — a licensed Canadian fintech platform. This gives every partner and project access to a compliant, multi-jurisdictional capital introduction framework without separate licensing requirements. International capital, properly structured.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">How We Work</div>
+      <p class="two-body">Success-fee and carried interest only. We structure deals, activate capital, and manage execution across verticals simultaneously. Our economics are entirely aligned with yours. No retainers. No upfront costs. We move when value is delivered — and not before.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- VERTICALS -->
+<section style="background:var(--deep);">
+  <div class="s-eyebrow">Platform</div>
+  <h2 class="s-title">Six <em>Verticals</em></h2>
+  <p class="s-lead">Each vertical operates independently and in coordination. Partners engage across one or several depending on fit. The power is in the combination.</p>
+  <div class="vert-grid reveal">
+    <div class="vert-card">
+      <span class="v-num">01 — Studio</span>
+      <div class="v-name">Venture Studio & Incubation</div>
+      <p class="v-desc">End-to-end company building from idea to exit. Co-founding, incubation, capital access, and operational support. We scale ventures from pre-seed through Series A and beyond — including M&amp;A and IPO pathways.</p>
+      <ul class="v-list">
+        <li>Pre-seed to Series A+</li>
+        <li>Co-founding &amp; advisory roles</li>
+        <li>M&amp;A and IPO contacts</li>
+        <li>EU, US &amp; GCC focus</li>
+      </ul>
+    </div>
+    <div class="vert-card">
+      <span class="v-num">02 — Engineering</span>
+      <div class="v-name">Technology Delivery</div>
+      <p class="v-desc">300+ engineers delivering full-stack projects end-to-end. We execute technology builds — from MVP to enterprise platforms — under our brand or yours. Turnkey delivery, not staff augmentation.</p>
+      <ul class="v-list">
+        <li>300+ engineers on demand</li>
+        <li>ISO 9001 &amp; 27001 certified</li>
+        <li>Full project delivery</li>
+        <li>Fintech, enterprise, infrastructure</li>
+      </ul>
+    </div>
+    <div class="vert-card">
+      <span class="v-num">03 — Capital</span>
+      <div class="v-name">Fundraising & Capital Introduction</div>
+      <p class="v-desc">Multi-layered capital architecture spanning crowdfunding, HNWI, family offices, and institutional mandates. Active pipeline across EU, US, GCC, and Africa. From $50K to $30M+ per ticket.</p>
+      <ul class="v-list">
+        <li>$1B+ active pipeline</li>
+        <li>Licensed via Roots Funding</li>
+        <li>$50K minimum — no upper limit</li>
+        <li>EU, US, GCC, Africa, India</li>
+      </ul>
+    </div>
+    <div class="vert-card">
+      <span class="v-num">04 — Real Assets</span>
+      <div class="v-name">Co-GP & Real Estate</div>
+      <p class="v-desc">Active Co-GP and GP across the US, EU, and emerging markets. We source projects, structure capital, and execute across the full real asset spectrum — from residential flips to industrial, hotels, film studios, and sports infrastructure.</p>
+      <ul class="v-list">
+        <li>Flipping to large-scale development</li>
+        <li>Hotels, stadiums, industrial</li>
+        <li>US, EU, Africa pipeline</li>
+        <li>Co-GP entry available</li>
+      </ul>
+    </div>
+    <div class="vert-card">
+      <span class="v-num">05 — Tenders</span>
+      <div class="v-name">International Bid & Procurement</div>
+      <p class="v-desc">Dedicated team sourcing and executing global tenders and government contracts. We anchor consortiums with engineering capacity and ISO credentials, operating across EU public sector and international markets.</p>
+      <ul class="v-list">
+        <li>EU &amp; international procurement</li>
+        <li>Consortium structuring</li>
+        <li>ISO-anchored bids</li>
+        <li>Success-fee model</li>
+      </ul>
+    </div>
+    <div class="vert-card">
+      <span class="v-num">06 — Advisory</span>
+      <div class="v-name">Expert Services & Market Entry</div>
+      <p class="v-desc">Domain experts across technology, venture, finance, GTM, social media, and operations. Includes GCC entity structuring and cost-efficient market entry across the Gulf. Enterprise-grade consultants available on-demand.</p>
+      <ul class="v-list">
+        <li>GCC entity structuring &amp; setup</li>
+        <li>GTM &amp; market entry strategy</li>
+        <li>Tech, finance &amp; operations experts</li>
+        <li>Enterprise consultant network</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- WHAT WE BRING -->
+<section>
+  <div class="s-eyebrow">Value Proposition</div>
+  <h2 class="s-title">What We <em>Bring</em></h2>
+  <p class="s-lead">Three assets every serious partner needs. All accessible through one relationship.</p>
+  <div class="bring-grid reveal">
+    <div class="bring-card">
+      <div class="bring-tag">Capital Access</div>
+      <div class="bring-title">Money in Motion</div>
+      <p class="bring-body">Licensed capital introduction via Roots Funding. Active mandates, fund tracers, and family office relationships across EU, US, GCC, and Africa. Over $1B in active pipeline. Minimum ticket $50K — no ceiling. We deploy capital into ventures and real assets simultaneously.</p>
+    </div>
+    <div class="bring-card">
+      <div class="bring-tag">Execution Capacity</div>
+      <div class="bring-title">300+ Engineers</div>
+      <p class="bring-body">Full-stack technology delivery with 300+ engineers. ISO 9001 and ISO 27001 certified. We execute complete projects — from MVP to enterprise platform — across fintech, telecom, and major institutional references. Turnkey delivery, not outsourcing.</p>
+    </div>
+    <div class="bring-card">
+      <div class="bring-tag">Network & Deal Flow</div>
+      <div class="bring-title">9,200+ Connections</div>
+      <p class="bring-body">Active Managing Partners across multiple regions and verticals. Scouts, venture associates, and fundraisers operating simultaneously. Constant deal flow from the US and Europe. 9,200+ direct connections in tech, capital, and real assets — warm, not cold.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- PARTNER NETWORK -->
+<section style="background:var(--deep);">
+  <div class="s-eyebrow">Infrastructure</div>
+  <h2 class="s-title">The <em>Network</em></h2>
+  <p class="s-lead">BEBURAS operates through an active infrastructure of Managing Partners, scouts, and operators across four continents.</p>
+  <div class="two-grid reveal">
+    <div class="two-item">
+      <div class="two-title">Managing Partners</div>
+      <p class="two-body">Regional Managing Partners across Western Europe, the US, and the Middle East. Each partner runs vertical-specific pipelines and contributes their own deal flow into the platform on fully aligned economics — success-fee and carry only.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">Scouts & Venture Associates</div>
+      <p class="two-body">Active scouts sourcing opportunities across EU, US, and emerging markets. Venture Associates running deal qualification and off-market introductions. Continuous inbound pipeline supported by a top-1% LinkedIn SSI in technology.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">Fundraising Partners</div>
+      <p class="two-body">A network of independent fundraisers operating within the BEBURAS capital introduction framework — each bringing their own investor relationships into coordinated mandates across regions, asset classes, and ticket sizes from $50K upward.</p>
+    </div>
+    <div class="two-item">
+      <div class="two-title">Event & Off-Market Access</div>
+      <p class="two-body">Curated investor events across Europe and the US. Off-market deal flow through direct founder relationships, institutional contacts, and ecosystem partners in venture, real assets, and industrial sectors. We generate our own deal flow.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ENGAGEMENT MODELS -->
+<section>
+  <div class="s-eyebrow">Engagement Models</div>
+  <h2 class="s-title">How We <em>Work Together</em></h2>
+  <p class="s-lead">Four clean models. All aligned economics. We win when you win.</p>
+  <div class="models-grid reveal">
+    <div class="model-card">
+      <div class="model-tag">Model 01</div>
+      <div class="model-title">Co-GP Partnership</div>
+      <p class="model-body">We enter deals as Co-GP alongside project sponsors, taking responsibility for capital formation and investor relations. No operational liability. Pure upside alignment through carried interest and success fees. Available across real assets, ventures, and infrastructure.</p>
+    </div>
+    <div class="model-card">
+      <div class="model-tag">Model 02</div>
+      <div class="model-title">Representation Mandate</div>
+      <p class="model-body">We represent your project or company to our investor and partner network under a signed mandate. Success-fee only. No upfront costs. We move when the deal closes. Standard term: 12 months, renewable.</p>
+    </div>
+    <div class="model-card">
+      <div class="model-tag">Model 03</div>
+      <div class="model-title">Strategic Partnership</div>
+      <p class="model-body">Long-term platform collaboration — deal flow exchange, joint portfolio development, tender consortium structuring, and regional expansion. We absorb partners into the ecosystem and build together across verticals and geographies.</p>
+    </div>
+    <div class="model-card">
+      <div class="model-tag">Model 04</div>
+      <div class="model-title">Scout & Referral</div>
+      <p class="model-body">For scouts, venture associates, and deal originators. Bring qualified deal flow into the BEBURAS platform and earn success-fee commissions on closed transactions. Simple structure, no exclusivity required, global coverage.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- DEAL CRITERIA -->
+<section style="background:var(--panel);">
+  <div class="s-eyebrow">What We Look For</div>
+  <h2 class="s-title">Deal <em>Criteria</em></h2>
+  <p class="s-lead">We work across sectors and structures. These are our primary parameters — if your deal is close, reach out.</p>
+  <div class="criteria-grid reveal">
+    <div class="criteria-card">
+      <div class="criteria-title">Ventures & Technology</div>
+      <p class="criteria-body">Pre-seed to Series A+ across EU, US, and GCC. Deep tech, fintech, SaaS, infrastructure. Strong IP position or proven traction. Raising $500K to $15M+. Co-founder, advisory, and capital introduction roles available. We scale from zero to exit.</p>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-title">Real Assets</div>
+      <p class="criteria-body">Full spectrum — residential flipping, commercial, hotels, industrial properties, film studios, sports infrastructure, mixed-use development. EU: €3M+. USA: $5M+. Emerging markets from $500K. Co-GP structures preferred. No speculative land without clear execution plan.</p>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-title">Tenders & Procurement</div>
+      <p class="criteria-body">EU public sector and international government contracts. Technology delivery, infrastructure, and software development. We enter as consortium anchor with engineering capacity and ISO credentials. Success-fee only — we win when you win.</p>
+    </div>
+    <div class="criteria-card">
+      <div class="criteria-title">Capital Mandates</div>
+      <p class="criteria-body">Institutional, family office, and HNWI mandates from $50K. Active geographies: EU, US, GCC, Africa, India. Licensed capital introduction via Roots Funding or direct partner channel. Fundraisers and capital partners with active mandates welcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect-section">
+  <div class="s-eyebrow" style="text-align:center;margin-bottom:1rem;position:relative;z-index:1;">All opportunities handled under NDA</div>
+  <h2 class="connect-title">Ready to <em>Build Together?</em></h2>
+  <p class="connect-sub">Whether you bring capital, a project, deal flow, engineering needs, or a network to activate — every relationship starts with a conversation. We respond within 24 hours.</p>
+  <div class="cta-row">
+    <a href="https://calendly.com/aleksanderburas" target="_blank" class="btn-primary">Book a Meeting</a>
+    <a href="https://wa.me/message/INDWZYQ7JA3UA1" target="_blank" class="btn-secondary">Direct Contact — WhatsApp</a>
+  </div>
+  <div class="connect-detail">
+    <p>BEBURAS Capital &amp; Global Ventures &nbsp;·&nbsp; Aleksander Buras, Founder</p>
+    <p style="margin-top:0.6rem;">
+      <a href="https://www.linkedin.com/in/aleksanderburas" target="_blank">LinkedIn</a>
+      &nbsp;·&nbsp;
+      Global Business Development Partner — Roots Funding
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Beburas</div>
+  <div class="footer-copy">© 2026 BEBURAS Capital &amp; Global Ventures · Confidential</div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btns" id="floatingBtns">
+  <a href="https://calendly.com/aleksanderburas" target="_blank" class="float-btn float-calendly" title="Book a Meeting">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+      <line x1="16" y1="2" x2="16" y2="6"></line>
+      <line x1="8" y1="2" x2="8" y2="6"></line>
+      <line x1="3" y1="10" x2="21" y2="10"></line>
+    </svg>
+    <span class="float-label">Book a Meeting</span>
+  </a>
+  <a href="https://wa.me/message/INDWZYQ7JA3UA1" target="_blank" class="float-btn float-whatsapp" title="WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="float-label">WhatsApp</span>
+  </a>
+  <a href="https://www.linkedin.com/in/aleksanderburas" target="_blank" class="float-btn float-linkedin" title="LinkedIn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </svg>
+    <span class="float-label">LinkedIn</span>
+  </a>
+</div>
+
+<script>
+const nav = document.getElementById('nav');
+const progressBar = document.getElementById('progressBar');
+const floatingBtns = document.getElementById('floatingBtns');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+  nav.classList.toggle('scrolled', scrollTop > 40);
+  floatingBtns.classList.toggle('visible', scrollTop > 300);
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
